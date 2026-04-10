@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cyan Blurred ver</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* SAME TUFF DESIGN - PINK COLORS */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            /* PINK BACKGROUND */
+            background: radial-gradient(circle at center, #ff1493 0%, #ff69b4 30%, #ffc0cb 70%, #ff1493 100%);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+        
+        /* PINK TOP BUTTON */
+        .mobile-header {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 200;
+            background: rgba(255,20,147,0.95);
+            padding: 20px 30px;
+            border-radius: 50px;
+            border: 3px solid #ffc0cb;
+            backdrop-filter: blur(20px);
+            text-align: center;
+            box-shadow: 0 0 50px #ff1493;
+        }
+        
+        .big-phonk-btn {
+            background: linear-gradient(45deg, #ff1493, #ff69b4, #ffc0cb);
+            border: 3px solid #fff;
+            color: #fff;
+            padding: 18px 40px;
+            font-size: clamp(18px, 5vw, 24px);
+            font-weight: 900;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 0 40px #ff1493;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            animation: pulse-glow 2s infinite;
+            transition: all 0.3s;
+        }
+        
+        .big-phonk-btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 0 70px #ff69b4;
+        }
+        
+        .big-phonk-btn.active {
+            background: linear-gradient(45deg, #ff6b9d, #ff1493);
+            box-shadow: 0 0 70px #ff1493;
+        }
+        
+        .status {
+            color: #ffc0cb;
+            font-size: clamp(14px, 4vw, 18px);
+            font-weight: bold;
+            text-shadow: 0 0 20px #ff69b4;
+            margin-top: 12px;
+        }
+        
+        /* SAME VISUALIZER */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            width: 100vw;
+            height: 100vh;
+        }
+        
+        /* SAME MAIN LAYOUT */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            width: 100%;
+            padding: 100px 20px 60px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* PINK TUFF CONTAINER */
+        .phonk-container {
+            position: relative;
+            border: 5px solid;
+            /* PINK BORDER */
+            border-image: linear-gradient(45deg, #ff1493, #ff69b4, #ffc0cb) 1;
+            border-radius: 30px;
+            padding: 40px 30px;
+            /* PINK GLASS */
+            background: rgba(255,192,203,0.2);
+            backdrop-filter: blur(20px);
+            box-shadow: 
+                0 0 100px #ff1493,
+                0 0 200px #ff69b4,
+                0 0 400px #ffc0cb;
+            animation: reactor-pulse 3s infinite ease-in-out;
+            max-width: 90vw;
+        }
+        
+        /* SAME IMAGE */
+        .phonk-img {
+            width: 100%;
+            max-width: 500px;
+            max-height: 350px;
+            border-radius: 25px;
+            object-fit: cover;
+            /* PINK GLOW */
+            filter: 
+                contrast(1.4) 
+                saturate(2.2) 
+                hue-rotate(330deg)
+                brightness(0.85);
+            box-shadow: 
+                0 0 60px #ff1493,
+                inset 0 0 40px rgba(255,20,147,0.3);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            margin-bottom: 30px;
+            border: 3px solid rgba(255,255,255,0.8);
+        }
+        
+        .phonk-img.active {
+            filter: 
+                contrast(1.7) 
+                saturate(2.8) 
+                hue-rotate(340deg)
+                brightness(1.15)
+                drop-shadow(0 0 100px #ff69b4);
+            transform: scale(1.05);
+        }
+        
+        /* PINK TEXT */
+        .title {
+            /* PINK TUFF */
+            color: #ff149d;
+            font-size: clamp(60px, 16vw, 160px);
+            font-weight: 900;
+            text-shadow: 
+                0 0 50px #ff69b4,
+                0 0 100px #ffc0cb,
+                3px 3px 0 rgba(0,0,0,0.5);
+            letter-spacing: 25px;
+            margin: 20px 0;
+            animation: glitch-text 1s infinite;
+            text-transform: uppercase;
+        }
+        
+        .bpm {
+            /* PINK CYAN */
+            color: #ff6bd3;
+            font-size: clamp(24px, 7vw, 36px);
+            font-weight: 900;
+            text-shadow: 
+                0 0 40px #ff149d,
+                0 0 80px #ff69e6;
+            animation: neon-flicker 1.5s infinite;
+            letter-spacing: 10px;
+        }
+        
+        /* SAME ANIMATIONS */
+        @keyframes pulse-glow {
+            0%,100% { box-shadow: 0 0 40px #ff14e0; }
+            50% { box-shadow: 0 0 80px #ff69b4; }
+        }
+        @keyframes reactor-pulse {
+            0%,100%{transform:scale(1);}
+            50%{transform:scale(1.02);}
+        }
+        @keyframes glitch-text {
+            0%,100%{transform:translate(0);}
+            20%{transform:translate(-2px,2px) skew(2deg);}
+            40%{transform:translate(2px,-2px) skew(-2deg);}
+            60%{transform:translate(-2px,-2px);}
+            80%{transform:translate(2px,2px);}
+        }
+        @keyframes neon-flicker {
+            0%,100%{opacity:1;}
+            50%{opacity:0.9;}
+        }
+    </style>
+</head>
+<body>
+    <!-- SAME TOP BUTTON -->
+    <div class="mobile-header">
+        <button class="big-phonk-btn" id="phonkBtn">🔥 PHONK ON</button>
+        <div class="status" id="status">sarap tnx</div>
+    </div>
+    
+    <!-- SAME VISUALIZER -->
+    <canvas id="visualizer"></canvas>
+    
+    <!-- SAME CENTER LAYOUT -->
+    <div class="main-container">
+        <div class="phonk-container">
+            <!-- YOUR IMAGE -->
+            <img id="mainImg" src="image.jpg" class="phonk-img" alt="TUFF PHONK">
+            <div class="title">CyanPascual</div>
+            <div class="bpm">Cutie side</div>
+        </div>
+    </div>
+
+    <!-- SAME AUDIO -->
+    <audio id="audio" loop preload="auto">
+        <source src="Download.mp4" type="audio/mpeg">
+    </audio>
+
+    <script>
+        /* SAME EXACT CODE */
+        const audio = document.getElementById('audio');
+        const img = document.getElementById('mainImg');
+        const btn = document.getElementById('phonkBtn');
+        const status = document.getElementById('status');
+        let isPlaying = false;
+        
+        function togglePhonk() {
+            if (isPlaying) {
+                audio.pause();
+                btn.textContent = '🔥 PHONK ON';
+                btn.classList.remove('active');
+                status.textContent = 'PAUSED';
+                status.style.color = '#ffc0cb';
+            } else {
+                audio.play().then(() => {
+                    btn.textContent = '💖 PHONK OFF';
+                    btn.classList.add('active');
+                    status.textContent = 'sarap tnx ughh';
+                    status.style.color = '#ff6b9d';
+                }).catch(() => {
+                    status.textContent = 'Tap again!';
+                });
+            }
+            isPlaying = !isPlaying;
+        }
+        
+        btn.onclick = togglePhonk;
+        btn.ontouchstart = (e) => { e.preventDefault(); togglePhonk(); };
+        
+        setInterval(() => {
+            if (isPlaying) {
+                img.classList.add('active');
+                setTimeout(() => img.classList.remove('active'), 200);
+            }
+        }, 430);
+        
+        // Visualizer
+        const canvas = document.getElementById('visualizer');
+        const ctx = canvas.getContext('2d');
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize); resize();
+        
+        function visualize() {
+            ctx.fillStyle = 'rgba(0,0,0,0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            const cx = canvas.width/2, cy = canvas.height/2;
+            for(let i=0; i<36; i++) {
+                const r = 150 + Math.sin(Date.now()*0.005 + i)*60;
+                ctx.strokeStyle = `hsla(${(i*10 + Date.now()*0.1)%360}, 80%, 70%, 0.6)`;
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.arc(cx, cy, r, 0, Math.PI*2);
+                ctx.stroke();
+            }
+            requestAnimationFrame(visualize);
+        }
+        visualize();
+    </script>
+</body>
+</html>
